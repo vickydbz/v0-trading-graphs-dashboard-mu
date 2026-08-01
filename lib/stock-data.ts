@@ -12,19 +12,64 @@ export type TimeRange = "1d" | "5d" | "1mo" | "2mo" | "3mo" | "6mo" | "1y" | "ma
 export interface TimeRangeOption {
   id: TimeRange;
   label: string;
-  interval: string;
+  availableIntervals: string[];
+  defaultInterval: string;
 }
 
+// Interval configuration for each time range
+export const INTERVAL_CONFIG: Record<TimeRange, { availableIntervals: string[]; defaultInterval: string }> = {
+  "1d": { availableIntervals: ["1m", "5m", "15m", "30m", "1h"], defaultInterval: "5m" },
+  "5d": { availableIntervals: ["15m", "30m", "1h", "4h", "12h", "1d"], defaultInterval: "1h" },
+  "1mo": { availableIntervals: ["1h", "4h", "12h", "1d", "1w"], defaultInterval: "1d" },
+  "2mo": { availableIntervals: ["1h", "4h", "12h", "1d", "1w"], defaultInterval: "1d" },
+  "3mo": { availableIntervals: ["1d", "1w", "1mo"], defaultInterval: "1d" },
+  "6mo": { availableIntervals: ["1d", "1w", "1mo"], defaultInterval: "1d" },
+  "1y": { availableIntervals: ["1d", "1w", "1mo"], defaultInterval: "1d" },
+  "max": { availableIntervals: ["1w", "1mo"], defaultInterval: "1mo" },
+};
+
 export const TIME_RANGES: TimeRangeOption[] = [
-  { id: "1d", label: "1D", interval: "1m" },
-  { id: "5d", label: "5D", interval: "5m" },
-  { id: "1mo", label: "1M", interval: "15m" },
-  { id: "2mo", label: "2M", interval: "1h" },
-  { id: "3mo", label: "3M", interval: "1d" },
-  { id: "6mo", label: "6M", interval: "1d" },
-  { id: "1y", label: "1Y", interval: "1d" },
-  { id: "max", label: "All", interval: "1wk" },
+  { id: "1d", label: "1D", availableIntervals: INTERVAL_CONFIG["1d"].availableIntervals, defaultInterval: INTERVAL_CONFIG["1d"].defaultInterval },
+  { id: "5d", label: "5D", availableIntervals: INTERVAL_CONFIG["5d"].availableIntervals, defaultInterval: INTERVAL_CONFIG["5d"].defaultInterval },
+  { id: "1mo", label: "1M", availableIntervals: INTERVAL_CONFIG["1mo"].availableIntervals, defaultInterval: INTERVAL_CONFIG["1mo"].defaultInterval },
+  { id: "2mo", label: "2M", availableIntervals: INTERVAL_CONFIG["2mo"].availableIntervals, defaultInterval: INTERVAL_CONFIG["2mo"].defaultInterval },
+  { id: "3mo", label: "3M", availableIntervals: INTERVAL_CONFIG["3mo"].availableIntervals, defaultInterval: INTERVAL_CONFIG["3mo"].defaultInterval },
+  { id: "6mo", label: "6M", availableIntervals: INTERVAL_CONFIG["6mo"].availableIntervals, defaultInterval: INTERVAL_CONFIG["6mo"].defaultInterval },
+  { id: "1y", label: "1Y", availableIntervals: INTERVAL_CONFIG["1y"].availableIntervals, defaultInterval: INTERVAL_CONFIG["1y"].defaultInterval },
+  { id: "max", label: "All", availableIntervals: INTERVAL_CONFIG["max"].availableIntervals, defaultInterval: INTERVAL_CONFIG["max"].defaultInterval },
 ];
+
+// Helper functions for interval management
+export function getAvailableIntervals(timeRangeId: TimeRange): string[] {
+  return INTERVAL_CONFIG[timeRangeId]?.availableIntervals || ["1d"];
+}
+
+export function getDefaultInterval(timeRangeId: TimeRange): string {
+  return INTERVAL_CONFIG[timeRangeId]?.defaultInterval || "1d";
+}
+
+export function isValidInterval(timeRangeId: TimeRange, interval: string): boolean {
+  return getAvailableIntervals(timeRangeId).includes(interval);
+}
+
+export function getIntervalLabel(interval: string): string {
+  const labels: Record<string, string> = {
+    "1m": "1 min",
+    "5m": "5 min",
+    "10m": "10 min",
+    "15m": "15 min",
+    "20m": "20 min",
+    "30m": "30 min",
+    "45m": "45 min",
+    "1h": "1 hour",
+    "4h": "4 hours",
+    "12h": "12 hours",
+    "1d": "Daily",
+    "1w": "Weekly",
+    "1mo": "Monthly",
+  };
+  return labels[interval] || interval;
+}
 
 export interface Emitent {
   symbol: string;

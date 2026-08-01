@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useMemo } from "react";
-import { EMITENTS, TIME_RANGES, type TimeRange, generateOHLCData } from "@/lib/stock-data";
+import { EMITENTS, TIME_RANGES, type TimeRange, generateOHLCData, getDefaultInterval, isValidInterval } from "@/lib/stock-data";
 import { useStockData } from "@/hooks/use-stock-data"; // Hook ini sekarang diasumsikan pakai SWR dengan refreshInterval: 6000
 import { TradingChart, type ChartType, type Indicator } from "@/components/trading-chart";
 import { ChartControls } from "@/components/chart-controls";
@@ -27,6 +27,7 @@ export default function TradingDashboard() {
   const [chartType, setChartType] = useState<ChartType>("candlestick");
   const [indicators, setIndicators] = useState<Indicator[]>(["volume"]);
   const [timeRange, setTimeRange] = useState<TimeRange>("1y");
+  const [candleInterval, setCandleInterval] = useState<string>(getDefaultInterval("1y"));
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [pinnedSymbols, setPinnedSymbols] = useState<string[]>(["BTC-USD", "BBCA.JK"]);
 
@@ -40,7 +41,7 @@ export default function TradingDashboard() {
   
   // SWR Hook integration
   const { stockData, livePrice, previousClose, isLoading, isValidating, isError } =
-    useStockData(selectedSymbol, rangeConfig.id, rangeConfig.interval);
+    useStockData(selectedSymbol, rangeConfig.id, candleInterval);
 
   const fallbackData = useMemo(
     () => generateOHLCData(selectedSymbol, 365),
@@ -52,6 +53,23 @@ export default function TradingDashboard() {
   const emitent = EMITENTS.find((e) => e.symbol === selectedSymbol);
 
   // Handlers
+  const handleTimeRangeChange = useCallback((newRange: TimeRange) => {
+    // Check if current interval is valid for new time range
+    if (!isValidInterval(newRange, candleInterval)) {
+      // Auto-fallback to default interval for new range
+      const defaultInterval = getDefaultInterval(newRange);
+      setCandleInterval(defaultInterval);
+    }
+    setTimeRange(newRange);
+  }, [candleInterval]);
+
+  const handleIntervalChange = useCallback((newInterval: string) => {
+    // Only update if interval is valid for current time range
+    if (isValidInterval(timeRange, newInterval)) {
+      setCandleInterval(newInterval);
+    }
+  }, [timeRange]);
+
   const toggleIndicator = useCallback((indicator: Indicator) => {
     setIndicators((prev) => {
       const subIndicators: Indicator[] = ["macd", "rsi", "stochastic"];
@@ -227,7 +245,9 @@ export default function TradingDashboard() {
           indicators={indicators}
           onToggleIndicator={toggleIndicator}
           timeRange={timeRange}
-          onTimeRangeChange={setTimeRange}
+          onTimeRangeChange={handleTimeRangeChange}
+          candleInterval={candleInterval}
+          onIntervalChange={handleIntervalChange}
           viewCount={panels.length > 0 ? panels.length : 1}
           onAddView={addView}
           onRemoveView={removeView}
@@ -275,7 +295,7 @@ export default function TradingDashboard() {
                 </div>
               )}
               <TradingChart
-                key={`single-${selectedSymbol}-${chartType}-${indicators.join(",")}-${timeRange}`}
+                key={`single-${selectedSymbol}-${chartType}-${indicators.join(",")}-${timeRange}-${candleInterval}`}
                 data={data}
                 chartType={chartType}
                 indicators={indicators}
@@ -283,6 +303,7 @@ export default function TradingDashboard() {
                 currency={emitent?.currency}
                 livePrice={livePrice}
                 previousClose={previousClose}
+                interval={candleInterval}
               />
             </>
           )}

@@ -4,7 +4,7 @@ import React from "react";
 
 import { cn } from "@/lib/utils";
 import type { ChartType, Indicator } from "@/components/trading-chart";
-import { TIME_RANGES, type TimeRange } from "@/lib/stock-data";
+import { TIME_RANGES, type TimeRange, getAvailableIntervals, getIntervalLabel } from "@/lib/stock-data";
 import {
   BarChart3,
   LineChart,
@@ -32,6 +32,8 @@ interface ChartControlsProps {
   onToggleIndicator: (indicator: Indicator) => void;
   timeRange: TimeRange;
   onTimeRangeChange: (range: TimeRange) => void;
+  candleInterval: string;
+  onIntervalChange: (interval: string) => void;
   viewCount: number;
   onAddView: () => void;
   onRemoveView: () => void;
@@ -60,6 +62,8 @@ export function ChartControls({
   onToggleIndicator,
   timeRange,
   onTimeRangeChange,
+  candleInterval,
+  onIntervalChange,
   viewCount,
   onAddView,
   onRemoveView,
@@ -130,6 +134,44 @@ export function ChartControls({
               {range.label}
             </button>
           ))}
+        </div>
+
+        <div className="w-px h-5 bg-border flex-shrink-0" />
+
+        {/* Candlestick Interval */}
+        <div className="flex items-center gap-1 flex-shrink-0">
+          <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium mr-1">
+            Interval
+          </span>
+          <div className="relative group">
+            <button
+              className={cn(
+                "px-2 py-1 rounded text-[10px] font-mono font-medium transition-all inline-flex items-center gap-1",
+                "text-muted-foreground hover:text-foreground hover:bg-secondary bg-secondary"
+              )}
+            >
+              {getIntervalLabel(candleInterval)}
+              <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+              </svg>
+            </button>
+            <div className="absolute left-0 mt-0 hidden group-hover:block bg-card border border-border rounded-md shadow-lg z-10 min-w-max">
+              {getAvailableIntervals(timeRange).map((interval) => (
+                <button
+                  key={interval}
+                  onClick={() => onIntervalChange(interval)}
+                  className={cn(
+                    "w-full text-left px-3 py-1.5 text-[10px] font-mono font-medium transition-colors whitespace-nowrap",
+                    candleInterval === interval
+                      ? "bg-primary/20 text-primary"
+                      : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                  )}
+                >
+                  {getIntervalLabel(interval)}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="w-px h-5 bg-border flex-shrink-0" />

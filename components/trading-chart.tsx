@@ -36,6 +36,7 @@ interface TradingChartProps {
   livePrice?: number | null;
   previousClose?: number | null;
   compact?: boolean;
+  interval?: string;
 }
 
 export function TradingChart({
@@ -47,6 +48,7 @@ export function TradingChart({
   livePrice,
   previousClose,
   compact = false,
+  interval = "1d",
 }: TradingChartProps) {
   const mainChartRef = useRef<HTMLDivElement>(null);
   const indicatorChartRef = useRef<HTMLDivElement>(null);
