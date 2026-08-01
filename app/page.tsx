@@ -60,6 +60,7 @@ export default function TradingDashboard() {
         const withoutSub = prev.filter((i) => !subIndicators.includes(i));
         return hasIt ? withoutSub : [...withoutSub, indicator];
       }
+      // SMA indicators can be combined, so just toggle them
       return prev.includes(indicator)
         ? prev.filter((i) => i !== indicator)
         : [...prev, indicator];
@@ -177,12 +178,7 @@ export default function TradingDashboard() {
             >
               {sidebarOpen ? <PanelLeftClose className="h-4 w-4" /> : <PanelLeft className="h-4 w-4" />}
             </button>
-            <div className="flex items-center gap-2">
-              <div className="flex h-7 w-7 items-center justify-center rounded bg-[hsl(var(--primary))]">
-                <Activity className="h-3.5 w-3.5 text-[hsl(var(--primary-foreground))]" />
-              </div>
-              <span className="text-sm font-semibold text-foreground tracking-tight">TradeView</span>
-            </div>
+  
           </div>
 
           <div className="flex items-center gap-4">

@@ -20,12 +20,21 @@ import {
 export type ChartType = "candlestick" | "line";
 export type Indicator =
   | "sma"
+  | "sma5"
+  | "sma10"
+  | "sma20"
+  | "sma50"
   | "ema"
   | "macd"
   | "rsi"
   | "stochastic"
   | "bollinger"
   | "volume";
+
+export interface SMASettings {
+  enabled: boolean;
+  periods: number[];
+}
 
 interface TradingChartProps {
   data: OHLCData[];
@@ -159,17 +168,27 @@ export function TradingChart({
       );
     }
 
-    // SMA overlay
-    if (indicators.includes("sma")) {
-      const sma20 = calculateSMA(data, 20);
-      const smaSeries = mainChart.addLineSeries({
-        color: "#f59e0b",
-        lineWidth: 1,
-        crosshairMarkerVisible: false,
-        title: "SMA 20",
-      });
-      smaSeries.setData(sma20);
-    }
+    // SMA overlay with multiple periods
+    const smaColors = ["#f59e0b", "#ec4899", "#8b5cf6", "#06b6d4"];
+    const smaPeriods = [
+      { indicator: "sma5", period: 5 },
+      { indicator: "sma10", period: 10 },
+      { indicator: "sma20", period: 20 },
+      { indicator: "sma50", period: 50 },
+    ];
+    
+    smaPeriods.forEach(({ indicator, period }, idx) => {
+      if (indicators.includes(indicator as Indicator)) {
+        const smaData = calculateSMA(data, period);
+        const smaSeries = mainChart.addLineSeries({
+          color: smaColors[idx],
+          lineWidth: 1,
+          crosshairMarkerVisible: false,
+          title: `SMA ${period}`,
+        });
+        smaSeries.setData(smaData);
+      }
+    });
 
     // EMA overlay
     if (indicators.includes("ema")) {

@@ -16,14 +16,14 @@ export interface TimeRangeOption {
 }
 
 export const TIME_RANGES: TimeRangeOption[] = [
-  { id: "1d", label: "1D", interval: "1m" },
+  { id: "1d", label: "1D", interval: "5m" },
   { id: "5d", label: "5D", interval: "5m" },
   { id: "1mo", label: "1M", interval: "15m" },
   { id: "2mo", label: "2M", interval: "1h" },
-  { id: "3mo", label: "3M", interval: "1d" },
-  { id: "6mo", label: "6M", interval: "1d" },
-  { id: "1y", label: "1Y", interval: "1d" },
-  { id: "max", label: "All", interval: "1wk" },
+  { id: "3mo", label: "3M", interval: "1w" },
+  { id: "6mo", label: "6M", interval: "2w" },
+  { id: "1y", label: "1Y", interval: "1mo" },
+  { id: "max", label: "All", interval: "1mo" },
 ];
 
 export interface Emitent {
