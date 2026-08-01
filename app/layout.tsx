@@ -8,7 +8,7 @@ const _inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 const _jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains-mono' })
 
 export const metadata: Metadata = {
-  title: 'TradeView Dashboard',
+  title: 'Vortx View Dashboard',
   description: 'Professional trading charts with technical indicators',
 }
 
