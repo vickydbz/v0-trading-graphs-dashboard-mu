@@ -1,0 +1,13 @@
+<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <!-- VX Mark -->
+  <g transform="translate(512, 340)">
+    <!-- Left V (Dark Blue) -->
+    <polygon points="0,0 -150,-320 -100,-320 -30,0" fill="#0B3D7A"/>
+    <!-- Right X parts (Gradient Teal to Green) -->
+    <polygon points="0,0 100,-320 150,-320 50,0" fill="#00B884"/>
+    <polygon points="0,0 150,-320 100,-320 0,-40" fill="#00D482"/>
+  </g>
+  
+  <!-- Text VORTX -->
+  <text x="512" y="750" font-family="Arial, sans-serif" font-size="240" font-weight="400" text-anchor="middle" fill="#1A1A1A" letter-spacing="20">VORTX</text>
+</svg>

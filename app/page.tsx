@@ -195,12 +195,12 @@ export default function TradingDashboard() {
             >
               {sidebarOpen ? <PanelLeftClose className="h-4 w-4" /> : <PanelLeft className="h-4 w-4" />}
             </button>
-            <div className="flex items-center gap-2">
-              <div className="flex h-7 w-7 items-center justify-center rounded bg-[hsl(var(--primary))]">
-                <Activity className="h-3.5 w-3.5 text-[hsl(var(--primary-foreground))]" />
+            <a href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+              <div className="flex h-8 w-8 items-center justify-center">
+                <img src="/vortx-logo.svg" alt="VORTX" className="h-full w-full object-contain" />
               </div>
-              <span className="text-sm font-semibold text-foreground tracking-tight">TradeView</span>
-            </div>
+              <span className="text-sm font-semibold text-foreground tracking-tight">VORTX</span>
+            </a>
           </div>
 
           <div className="flex items-center gap-4">

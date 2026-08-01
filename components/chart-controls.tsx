@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 
 import { cn } from "@/lib/utils";
 import type { ChartType, Indicator } from "@/components/trading-chart";
@@ -69,6 +69,13 @@ export function ChartControls({
   onRemoveView,
   maxViews = 5,
 }: ChartControlsProps) {
+  const [isIntervalOpen, setIsIntervalOpen] = useState(false);
+
+  const handleIntervalSelect = (interval: string) => {
+    onIntervalChange(interval);
+    setIsIntervalOpen(false);
+  };
+
   return (
     <TooltipProvider delayDuration={200}>
       <div className="flex items-center gap-3 px-4 py-2 border-b border-border bg-card overflow-x-auto">
@@ -143,34 +150,44 @@ export function ChartControls({
           <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium mr-1">
             Interval
           </span>
-          <div className="relative group">
+          <div className="relative">
             <button
+              onClick={() => setIsIntervalOpen(!isIntervalOpen)}
               className={cn(
                 "px-2 py-1 rounded text-[10px] font-mono font-medium transition-all inline-flex items-center gap-1",
-                "text-muted-foreground hover:text-foreground hover:bg-secondary bg-secondary"
+                isIntervalOpen
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:text-foreground hover:bg-secondary bg-secondary"
               )}
             >
               {getIntervalLabel(candleInterval)}
-              <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg 
+                className={cn("w-3 h-3 transition-transform", isIntervalOpen && "rotate-180")} 
+                fill="none" 
+                stroke="currentColor" 
+                viewBox="0 0 24 24"
+              >
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
               </svg>
             </button>
-            <div className="absolute left-0 mt-0 hidden group-hover:block bg-card border border-border rounded-md shadow-lg z-10 min-w-max">
-              {getAvailableIntervals(timeRange).map((interval) => (
-                <button
-                  key={interval}
-                  onClick={() => onIntervalChange(interval)}
-                  className={cn(
-                    "w-full text-left px-3 py-1.5 text-[10px] font-mono font-medium transition-colors whitespace-nowrap",
-                    candleInterval === interval
-                      ? "bg-primary/20 text-primary"
-                      : "text-muted-foreground hover:text-foreground hover:bg-secondary"
-                  )}
-                >
-                  {getIntervalLabel(interval)}
-                </button>
-              ))}
-            </div>
+            {isIntervalOpen && (
+              <div className="absolute left-0 mt-1 bg-card border border-border rounded-md shadow-lg z-50 min-w-max">
+                {getAvailableIntervals(timeRange).map((interval) => (
+                  <button
+                    key={interval}
+                    onClick={() => handleIntervalSelect(interval)}
+                    className={cn(
+                      "w-full text-left px-3 py-1.5 text-[10px] font-mono font-medium transition-colors whitespace-nowrap",
+                      candleInterval === interval
+                        ? "bg-primary/20 text-primary"
+                        : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                    )}
+                  >
+                    {getIntervalLabel(interval)}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
