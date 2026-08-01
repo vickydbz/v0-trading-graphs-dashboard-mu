@@ -45,10 +45,7 @@ const INDICATOR_OPTIONS: {
   icon: React.ComponentType<{ className?: string }>;
 }[] = [
   { id: "volume", label: "VOL", description: "Volume", icon: BarChart },
-  { id: "sma5", label: "SMA5", description: "Simple Moving Average (5)", icon: TrendingUp },
-  { id: "sma10", label: "SMA10", description: "Simple Moving Average (10)", icon: TrendingUp },
-  { id: "sma20", label: "SMA20", description: "Simple Moving Average (20)", icon: TrendingUp },
-  { id: "sma50", label: "SMA50", description: "Simple Moving Average (50)", icon: TrendingUp },
+  { id: "sma", label: "SMA", description: "Simple Moving Average (20)", icon: TrendingUp },
   { id: "ema", label: "EMA", description: "Exponential Moving Average (12)", icon: Activity },
   { id: "bollinger", label: "BB", description: "Bollinger Bands (20, 2)", icon: Layers },
   { id: "macd", label: "MACD", description: "MACD (12, 26, 9)", icon: Waves },

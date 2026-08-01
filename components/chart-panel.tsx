@@ -142,7 +142,7 @@ export function ChartPanel({
           {panel.chartType === "candlestick" ? "Candle" : "Line"}
         </button>
         <div className="w-px h-3.5 bg-border flex-shrink-0" />
-        {(["volume", "sma5", "sma10", "sma20", "sma50", "ema", "bollinger", "macd", "rsi", "stochastic"] as Indicator[]).map(
+        {(["volume", "sma", "ema", "bollinger", "macd", "rsi", "stochastic"] as Indicator[]).map(
           (ind) => (
             <button
               key={ind}
